@@ -4,10 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#fbfaf7">
 <title>2026 종무식 입장</title>
 <style>
+/* 휴대폰이 어두운 모드여도 색을 뒤집지 않고 이 디자인 그대로 보인다 */
+:root{color-scheme:only light;forced-color-adjust:none}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
+html{background:#fbfaf7}
 body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:#2c2829;display:grid;place-items:center;padding:28px 22px;-webkit-text-size-adjust:100%;min-height:100vh;min-height:100dvh;
   /* 장표의 파스텔 버전처럼: 종이 바탕 가장자리에 수채 물감이 번진다 */
   background:
@@ -50,7 +56,7 @@ button:disabled{opacity:.55}
   </section>
 </main>
 <script>
-const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"578dee6b1c6c6703","roster":["3974f811bd69","7965daccaa95","703d23950bde","17827810601d","455b498a435c","24a51d86c2bd","09201daabcbf","ac6508384e47","636682668df7","0dd0af0dba2e","fd4148b1caaa","90def7ae50b2","0d79b9d22ba8","720327992a27","6d98d702ffe2","0dc06dcd3610","24e4b59ffeea","ef15e156ac70","25a406d11216","d696008e4fd4","3b4b4a298421","22c61d1b300d","2cab7450fba3","595922b002ee","316d880d1350","e14aef332461","18bb46dab572"]};
+const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"5c11bfe2c6da4eae","roster":["d4505c6c905b","6c9c73cbc426","55cd0b44b147","b183546f65a5","c03d0288b59b","70eba7053648","d2cfa52287db","e488495d6f70","410b2178f126","951b36ffb359","2730b320e1a4","ed48a60c10d0","063310ae1baa","02f61ad3c08b","752c8a88a169","7ed8ced12f34","5cb260a7c244","030e4e97da0e","a9bcc772cef7","e61563978699","c8c964833c96","993da239b864","2a60b361b6de","4fc8565a4112","adc88289d14d","10afceb6ff62","cd6b8d198f59"]};
 const $ = id => document.getElementById(id), norm = s => String(s || "").replace(/\s+/g, "").slice(0, 10), KEY = "jongmu-2026-entry";
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CFG.salt + s)))].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
