@@ -8,28 +8,37 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:#e4482b;color:#fff;display:grid;place-items:center;padding:28px 22px;-webkit-text-size-adjust:100%}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:#2c2829;display:grid;place-items:center;padding:28px 22px;-webkit-text-size-adjust:100%;min-height:100vh;min-height:100dvh;
+  /* 장표의 파스텔 버전처럼: 종이 바탕 가장자리에 수채 물감이 번진다 */
+  background:
+    radial-gradient(38vmax 30vmax at -6% -4%,#a9dccf 0 50%,#bfe3d900 70%),
+    radial-gradient(34vmax 28vmax at 106% 2%,#bccdea 0 48%,#c9d6ec00 70%),
+    radial-gradient(30vmax 26vmax at 104% 58%,#f6dc9a 0 44%,#f6e3b200 70%),
+    radial-gradient(36vmax 28vmax at -8% 62%,#f2c3c9 0 46%,#f3cfd300 70%),
+    radial-gradient(40vmax 26vmax at 30% 108%,#d2c3ec 0 48%,#d9cdec00 70%),
+    radial-gradient(34vmax 24vmax at 92% 106%,#c2e2b3 0 46%,#cfe6c400 70%),
+    #fbfaf7;background-attachment:fixed}
 main{width:100%;max-width:420px;text-align:center}
-h1{font-size:34px;line-height:1.15;font-weight:900;letter-spacing:-.04em;margin:0 0 6px}
-.sub{font-size:16px;opacity:.9;margin:0 0 28px}
-input{width:100%;font:inherit;font-size:22px;font-weight:700;text-align:center;padding:16px;border:0;border-radius:14px;background:#fff;color:#221e1f}
+h1{font-size:34px;line-height:1.15;font-weight:900;letter-spacing:-.04em;margin:0 0 14px}
+.sub{font-size:15px;line-height:1.65;margin:0 0 26px;word-break:keep-all}.sub b{font-weight:800}
+input{width:100%;font:inherit;font-size:22px;font-weight:700;text-align:center;padding:16px;border:1.5px solid #2c282922;border-radius:14px;background:#fff;color:#221e1f;box-shadow:0 6px 20px #2c282912}
 input::placeholder{color:#b9b3b0;font-weight:500}
-button{width:100%;font:inherit;font-size:20px;font-weight:800;margin-top:12px;padding:16px;border:0;border-radius:14px;background:#221e1f;color:#fff}
+button{width:100%;font:inherit;font-size:20px;font-weight:800;margin-top:12px;padding:16px;border:0;border-radius:14px;background:#2c2829;color:#fff}
 button:disabled{opacity:.55}
 .msg{min-height:24px;margin:14px 0 0;font-size:15px;line-height:1.5}
-.no{font-size:132px;line-height:1;font-weight:900;letter-spacing:-.05em;margin:6px 0 0}
+.no{color:#12907d;font-size:132px;line-height:1;font-weight:900;letter-spacing:-.05em;margin:6px 0 0}
 .no small{font-size:.32em;margin-left:.06em;letter-spacing:0}
 .hi{font-size:24px;font-weight:800;margin:14px 0 6px}
 .next{font-size:16px;opacity:.92;margin:0 0 30px}
-.link{background:none;width:auto;padding:8px 12px;margin:0;font-size:14px;font-weight:500;text-decoration:underline;opacity:.85}
+.link{background:none;color:#2c2829;width:auto;padding:8px 12px;margin:0;font-size:14px;font-weight:500;text-decoration:underline;opacity:.85}
 [hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
   <section id="ask">
-    <h1>2026<br>종무식</h1>
-    <p class="sub">이름을 적고 입장해 주세요</p>
+    <h1>2026<br>상상우리 종무식</h1>
+    <p class="sub">2026 상상우리 종무식에 오신 것을 환영합니다.<br>이름을 기재하고 입장 버튼을 눌러주세요.<br>입장 번호는 <b>‘행운의 한마디’</b> 추첨에 쓰이니<br>꼭 기억해 주세요.</p>
     <form id="f"><input id="name" maxlength="10" placeholder="홍길동" autocomplete="name" enterkeyhint="go"><button id="go">입장</button></form>
     <p class="msg" id="msg" role="status"></p>
   </section>
@@ -41,7 +50,7 @@ button:disabled{opacity:.55}
   </section>
 </main>
 <script>
-const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"19df91a95399ff53","roster":["2cac309628ea","521f89241315","e5d405f8188b","6b47183b81d5","d856eb462ecc","eaf34fff47f6","1998a1302273","d51cd6599141","f07fc02f5795","719e5012981b","bd63fbee5fd9","453631072fc0","96382add2237","119267c4b156","24b97fb19fa4","cdf3f28fea4d","1b761497bdc8","bff4dd1c9e75","daa527780965","0bce8d305e95","cfa740f775d6","0c52be6c90c6","0bc810b6f7d2","5fa47018eed2","cd44f4ccca82","2d3f9d831f77","8cbeb7065366"]};
+const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"578dee6b1c6c6703","roster":["3974f811bd69","7965daccaa95","703d23950bde","17827810601d","455b498a435c","24a51d86c2bd","09201daabcbf","ac6508384e47","636682668df7","0dd0af0dba2e","fd4148b1caaa","90def7ae50b2","0d79b9d22ba8","720327992a27","6d98d702ffe2","0dc06dcd3610","24e4b59ffeea","ef15e156ac70","25a406d11216","d696008e4fd4","3b4b4a298421","22c61d1b300d","2cab7450fba3","595922b002ee","316d880d1350","e14aef332461","18bb46dab572"]};
 const $ = id => document.getElementById(id), norm = s => String(s || "").replace(/\s+/g, "").slice(0, 10), KEY = "jongmu-2026-entry";
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CFG.salt + s)))].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
