@@ -43,6 +43,7 @@ button:disabled{opacity:.55}
 /* 어두운 모드에서 브라우저가 색을 강제로 뒤집어도 그대로 보이게, 바탕과 글자를 그림(canvas)으로 그린다. 브라우저는 그림의 색은 건드리지 않는다 */
 #cv{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}main{position:relative;z-index:1}
 .pt h1,.pt .sub,.pt .msg,.pt .no,.pt .hi,.pt .next{opacity:0}.pt .link{color:transparent;text-decoration:none;opacity:1}
+.pt input{background:transparent;border-color:transparent;box-shadow:none;color:transparent;caret-color:#12907d}.pt input::placeholder{color:transparent}
 </style>
 </head>
 <body>
@@ -61,7 +62,7 @@ button:disabled{opacity:.55}
   </section>
 </main>
 <script>
-const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"229cf84ee39f4ebd","roster":["114dc4d05be6","48daeafd4ca5","58bb9c6cb55f","f7ae3c61cc25","a6d0d85e1791","b4a951296c53","10ab851dc029","8d7425b46267","7a6d9b191695","6f832105f6df","87d6c40dc478","63539b2c69b5","b5839d79105d","341209a2fb1e","d20d0a977e39","6c412d4a3855","1b50e92fb27a","1a998fc72521","d95a8d18dc83","84feed7c9ed0","8c8022d0db97","1def4d876554","2c1e84ed38fd","2c7ac9283b7d","6490af852577","fc0f6446436a","aa5e444415fb"]};
+const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"f74e2323b97beba8","roster":["b2854a555ae7","72b824811734","7ebde08f6527","047e6d85c940","3dbe337112ef","75d0867a5a0d","75de58b709f9","74149d88de32","b64aa0c957ab","0d94052d0654","4edaaf34784d","ca231a799ae1","fda4d3cbb9f3","23201fd05f5a","cef3a70ee093","6e6667c152e2","82ef551b3d45","aaa322f2cbda","5aef9e397804","6d22c23331b1","f47dec135f61","b8d039565f1e","b2d6683f67f3","125ec08ff3cd","242cbb389aed","212fe190b19e","af2673ec14d6"]};
 const $ = id => document.getElementById(id), norm = s => String(s || "").replace(/\s+/g, "").slice(0, 10), KEY = "jongmu-2026-entry";
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CFG.salt + s)))].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
@@ -121,6 +122,14 @@ $("again").onclick = () => { try { localStorage.removeItem(KEY); } catch {} $("d
     g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = "#fbfaf7"; g.fillRect(0, 0, W, H);
     const v = Math.max(W, H) / 100;
     for (const [rx, ry, x, y, c, k] of BLOBS) { g.save(); g.translate(x * W, y * H); g.scale(rx * v, ry * v); const gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, c); gr.addColorStop(k, c); gr.addColorStop(.7, c + "00"); g.fillStyle = gr; g.fillRect(-1, -1, 2, 2); g.restore(); }
+    const box = document.getElementById("name"), b = box.getBoundingClientRect();
+    if (b.width) { // 이름 칸도 그린다: 흰 칸, 옅은 테두리, 적은 이름
+      const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+      g.save(); g.shadowColor = "rgba(44,40,41,.07)"; g.shadowBlur = 20; g.shadowOffsetY = 6; rr(b.left, b.top, b.width, b.height, 14); g.fillStyle = "#fff"; g.fill(); g.restore();
+      rr(b.left + .75, b.top + .75, b.width - 1.5, b.height - 1.5, 13.5); g.lineWidth = 1.5; g.strokeStyle = "rgba(44,40,41,.13)"; g.stroke();
+      const s = getComputedStyle(box), v = box.value; g.font = (v ? "700 " : "500 ") + s.fontSize + " " + s.fontFamily; g.fillStyle = v ? "#221e1f" : "#b9b3b0"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(v || box.placeholder, b.left + b.width / 2, b.top + b.height / 2 + 1);
+    }
     g.textAlign = "left"; g.textBaseline = "alphabetic";
     for (const [sel, color, line] of INK) for (const el of document.querySelectorAll(sel)) {
       if (!el.getClientRects().length) continue;
@@ -138,7 +147,7 @@ $("again").onclick = () => { try { localStorage.removeItem(KEY); } catch {} $("d
     }
   }
   let due = 0; const soon = () => { if (!due) due = requestAnimationFrame(() => { due = 0; paint(); }); };
-  addEventListener("resize", soon); addEventListener("scroll", soon, { passive: true }); addEventListener("pageshow", soon);
+  addEventListener("resize", soon); document.getElementById("name").addEventListener("input", soon); document.addEventListener("compositionupdate", soon); addEventListener("scroll", soon, { passive: true }); addEventListener("pageshow", soon);
   new MutationObserver(soon).observe(document.querySelector("main"), { childList: true, characterData: true, subtree: true, attributes: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
   paint(); setTimeout(soon, 300);
