@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <meta name="theme-color" content="#fbfaf7">
 <title>2026 종무식 입장</title>
 <style>
 /* 휴대폰이 어두운 모드여도 색을 뒤집지 않고 이 디자인 그대로 보인다 */
-:root{color-scheme:only light;forced-color-adjust:none}
+/* 삼성 인터넷·크롬은 어두운 모드를 직접 지원한다고 밝힌 페이지의 색은 뒤집지 않는다. 그래서 지원한다고 밝히고, 어두운 모드에서도 같은 색을 쓴다 */
+:root{color-scheme:light dark;forced-color-adjust:none}
+@media (prefers-color-scheme:dark){html{background:#fbfaf7}body{color:#2c2829}input{background:#fff;color:#221e1f}button{background:#2c2829;color:#fff}.link{background:none;color:#2c2829}.no{color:#12907d}}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 html{background:#fbfaf7}
@@ -56,7 +58,7 @@ button:disabled{opacity:.55}
   </section>
 </main>
 <script>
-const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"5c11bfe2c6da4eae","roster":["d4505c6c905b","6c9c73cbc426","55cd0b44b147","b183546f65a5","c03d0288b59b","70eba7053648","d2cfa52287db","e488495d6f70","410b2178f126","951b36ffb359","2730b320e1a4","ed48a60c10d0","063310ae1baa","02f61ad3c08b","752c8a88a169","7ed8ced12f34","5cb260a7c244","030e4e97da0e","a9bcc772cef7","e61563978699","c8c964833c96","993da239b864","2a60b361b6de","4fc8565a4112","adc88289d14d","10afceb6ff62","cd6b8d198f59"]};
+const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"6ada20866fab4050","roster":["f053534f4376","afea0b8b5d02","30f6d42d7863","45d09fa2ebe3","bd971cd26372","1f05feef9d26","ece752629a3f","ee535c5e694a","88d1f7493631","08529b5e888d","fd8f28d5823a","bfecbcf19a8e","31cbd59450a4","814e0ad463cf","07c0cb434b1f","1c4ef191e21d","b22d55b9746f","d471e74b425f","da164aa9b6d4","1d41413819ee","3fc1e038c556","c89bbf1fd346","da5db426dbee","88eeb2f5db6f","c3fe3f9d4142","3e668b519da8","109378f488ab"]};
 const $ = id => document.getElementById(id), norm = s => String(s || "").replace(/\s+/g, "").slice(0, 10), KEY = "jongmu-2026-entry";
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CFG.salt + s)))].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
