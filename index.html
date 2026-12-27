@@ -1,1 +1,94 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>2026 종무식 입장</title><body style="font-family:system-ui;display:grid;place-items:center;min-height:90vh;margin:0"><p>준비 중입니다</p>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2026 종무식 입장</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:#e4482b;color:#fff;display:grid;place-items:center;padding:28px 22px;-webkit-text-size-adjust:100%}
+main{width:100%;max-width:420px;text-align:center}
+h1{font-size:34px;line-height:1.15;font-weight:900;letter-spacing:-.04em;margin:0 0 6px}
+.sub{font-size:16px;opacity:.9;margin:0 0 28px}
+input{width:100%;font:inherit;font-size:22px;font-weight:700;text-align:center;padding:16px;border:0;border-radius:14px;background:#fff;color:#221e1f}
+input::placeholder{color:#b9b3b0;font-weight:500}
+button{width:100%;font:inherit;font-size:20px;font-weight:800;margin-top:12px;padding:16px;border:0;border-radius:14px;background:#221e1f;color:#fff}
+button:disabled{opacity:.55}
+.msg{min-height:24px;margin:14px 0 0;font-size:15px;line-height:1.5}
+.no{font-size:132px;line-height:1;font-weight:900;letter-spacing:-.05em;margin:6px 0 0}
+.no small{font-size:.32em;margin-left:.06em;letter-spacing:0}
+.hi{font-size:24px;font-weight:800;margin:14px 0 6px}
+.next{font-size:16px;opacity:.92;margin:0 0 30px}
+.link{background:none;width:auto;padding:8px 12px;margin:0;font-size:14px;font-weight:500;text-decoration:underline;opacity:.85}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <section id="ask">
+    <h1>2026<br>종무식</h1>
+    <p class="sub">이름을 적고 입장해 주세요</p>
+    <form id="f"><input id="name" maxlength="10" placeholder="홍길동" autocomplete="name" enterkeyhint="go"><button id="go">입장</button></form>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+  <section id="done" hidden>
+    <p class="no" id="no"></p>
+    <p class="hi" id="hi"></p>
+    <p class="next" id="next"></p>
+    <button class="link" id="again" type="button">다른 이름으로 입장</button>
+  </section>
+</main>
+<script>
+const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"19df91a95399ff53","roster":["2cac309628ea","521f89241315","e5d405f8188b","6b47183b81d5","d856eb462ecc","eaf34fff47f6","1998a1302273","d51cd6599141","f07fc02f5795","719e5012981b","bd63fbee5fd9","453631072fc0","96382add2237","119267c4b156","24b97fb19fa4","cdf3f28fea4d","1b761497bdc8","bff4dd1c9e75","daa527780965","0bce8d305e95","cfa740f775d6","0c52be6c90c6","0bc810b6f7d2","5fa47018eed2","cd44f4ccca82","2d3f9d831f77","8cbeb7065366"]};
+const $ = id => document.getElementById(id), norm = s => String(s || "").replace(/\s+/g, "").slice(0, 10), KEY = "jongmu-2026-entry";
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CFG.salt + s)))].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
+// 응답 시트를 읽는다. 한 줄이 한 사람이고, 줄 순서가 입장 순서다
+function rows() {
+  return new Promise((ok, no) => {
+    const cb = "gv" + Date.now() + Math.floor(Math.random() * 1e4), el = document.createElement("script"), end = (f, v) => { delete window[cb]; el.remove(); clearTimeout(t); f(v); }, t = setTimeout(() => end(no, "timeout"), 8000);
+    window[cb] = d => {
+      if (!d || d.status !== "ok") return end(no, "bad");
+      const cols = d.table.cols || []; let k = cols.findIndex((x, i) => i > 0 && !/타임스탬프|timestamp/i.test(x.label || "")); if (k < 0) k = cols.length > 1 ? 1 : 0; // 첫 칸은 제출 시각, 그다음 칸이 이름
+      end(ok, (d.table.rows || []).map(r => norm(r.c && r.c[k] && r.c[k].v)).filter(Boolean));
+    };
+    el.onerror = () => end(no, "load");
+    el.src = (CFG.gv || "https://docs.google.com/spreadsheets/d/") + CFG.sheet + "/gviz/tq?tqx=out:json;responseHandler:" + cb + "&headers=1" + (CFG.gid ? "&gid=" + CFG.gid : "") + "&t=" + Date.now();
+    document.head.append(el);
+  });
+}
+// 사전 신청자만 들어온 순서대로 번호를 받는다. 콘솔도 같은 방법으로 센다
+async function numberOf(list, me) {
+  const seen = new Set(); let k = 0;
+  for (const n of list) { if (seen.has(n)) continue; seen.add(n); const reg = CFG.roster.includes(await hash(n)); if (reg) k++; if (n === me) return reg ? k : 0; }
+  return -1;
+}
+function show(name, no) {
+  $("ask").hidden = true; $("done").hidden = false;
+  $("no").innerHTML = no ? no + "<small>번</small>" : ""; $("hi").textContent = name + "님, 환영합니다";
+  $("next").textContent = no ? "입장 번호를 기억해 주세요" : "사전 신청 명단에 없는 이름입니다. 진행자에게 알려 주세요";
+}
+async function enter(name, quiet) {
+  const say = t => { if (!quiet) $("msg").textContent = t; }; $("go").disabled = true;
+  try {
+    let list = await rows(), no = await numberOf(list, name);
+    if (!quiet) { // 이미 들어온 이름이어도 한 줄 더 보낸다. 번호는 처음 줄로 정해지고, 진행자가 뺐던 사람은 이 줄로 되살아난다
+      say("입장하는 중…");
+      await fetch(CFG.post, { method: "POST", mode: "no-cors", body: new URLSearchParams({ [CFG.entry]: name }) });
+      for (let i = 0; i < 20 && no < 0; i++) { await wait(1500); try { list = await rows(); no = await numberOf(list, name); } catch {} }
+      if (no < 0) return say("입장은 접수됐지만 번호를 불러오지 못했습니다. 앞 화면에서 번호를 확인해 주세요.");
+    }
+    if (no < 0) return;
+    try { localStorage.setItem(KEY, name); } catch {}
+    show(name, no);
+  } catch { say("연결이 잘 안 됩니다. 잠시 뒤 다시 눌러 주세요."); }
+  finally { $("go").disabled = false; }
+}
+$("f").onsubmit = e => { e.preventDefault(); const n = norm($("name").value); if (!n) return $("name").focus(); enter(n); };
+$("again").onclick = () => { try { localStorage.removeItem(KEY); } catch {} $("done").hidden = true; $("ask").hidden = false; $("msg").textContent = ""; $("name").value = ""; $("name").focus(); };
+try { const n = localStorage.getItem(KEY); if (n) { $("name").value = n; enter(n, true); } } catch {}
+</script>
+</body>
+</html>
