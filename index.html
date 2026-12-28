@@ -62,7 +62,7 @@ button:disabled{opacity:.55}
   </section>
 </main>
 <script>
-const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"f74e2323b97beba8","roster":["b2854a555ae7","72b824811734","7ebde08f6527","047e6d85c940","3dbe337112ef","75d0867a5a0d","75de58b709f9","74149d88de32","b64aa0c957ab","0d94052d0654","4edaaf34784d","ca231a799ae1","fda4d3cbb9f3","23201fd05f5a","cef3a70ee093","6e6667c152e2","82ef551b3d45","aaa322f2cbda","5aef9e397804","6d22c23331b1","f47dec135f61","b8d039565f1e","b2d6683f67f3","125ec08ff3cd","242cbb389aed","212fe190b19e","af2673ec14d6"]};
+const CFG = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSdsUbIQZxy05s74v9-rK_fzAdVG5THnNqAv_Vpe-UB7UAeVkg/formResponse","entry":"entry.2133623397","sheet":"1RoQiWe1EZIy7cb2kPDToDEV_eiNIkKQ9OThBJytx4ZI","gid":"2132620739","salt":"1fd63f2047aa40de","roster":["d663e00e17d3","0b7a5a573def","b2dbf34fc081","5fbb792b6ff1","62f61a8e9db2","ffa07ddba86b","b17d97118619","c2687657a0a1","da5a1d3215c6","069621ec20dc","d54ac3417b9d","743e872e23f8","8ed33a439380","4a5c7f1e30a4","7a543ccee9f3","bccb1064e35d","935d41b78431","b5c8f1720e01","182067f82a05","64a9d7156ba8","005ff28e96c1","74ac6cf5f493","34593f53354c","e1cf7325327a","8f2a32972a58","9510885ef1f2","51755b97b2e9"]};
 const $ = id => document.getElementById(id), norm = s => String(s || "").replace(/\s+/g, "").slice(0, 10), KEY = "jongmu-2026-entry";
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CFG.salt + s)))].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
@@ -101,7 +101,7 @@ async function enter(name, quiet) {
       for (let i = 0; i < 20 && no < 0; i++) { await wait(1500); try { list = await rows(); no = await numberOf(list, name); } catch {} }
       if (no < 0) return say("입장은 접수됐지만 번호를 불러오지 못했습니다. 앞 화면에서 번호를 확인해 주세요.");
     }
-    if (no < 0) return;
+    if (no < 0) { try { localStorage.removeItem(KEY); } catch {} $("name").value = ""; $("name").dispatchEvent(new Event("input")); return; } // 시트에서 지워진 이름이면 예전 기록을 잊고 처음부터 다시 입장한다
     try { localStorage.setItem(KEY, name); } catch {}
     show(name, no);
   } catch { say("연결이 잘 안 됩니다. 잠시 뒤 다시 눌러 주세요."); }
